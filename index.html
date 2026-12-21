@@ -397,7 +397,7 @@
 <!-- SECTION 2: OPENING & COUNTDOWN ACARA -->
 <section id="opening">
     <!-- Video Background Z2.mp4 -->
-    <video class="bg-video" autoplay muted loop playsinline>
+    <video class="bg-video" muted loop playsinline webkit-playsinline preload="auto">
         <source src="2.mp4" type="video/mp4">
     </video>
 
@@ -418,7 +418,7 @@
 
     <!-- SECTION 3: NAMA PENGANTIN -->
     <section id="pengantin">
-        <video class="bg-video" autoplay muted loop playsinline>
+        <video class="bg-video" muted loop playsinline webkit-playsinline preload="auto">
             <source src="3.mp4" type="video/mp4">
         </video>
             </div>
@@ -428,7 +428,7 @@
 
     <!-- SECTION 4: INFORMASI ACARA -->
     <section id="acara">
-        <video class="bg-video" autoplay muted loop playsinline>
+        <video class="bg-video" muted loop playsinline webkit-playsinline preload="auto">
             <source src="4.mp4" type="video/mp4">
         </video>
         <!-- LOKASI 2: Di Bawah Jam Resepsi -->
@@ -448,7 +448,7 @@
 
     <!-- SECTION 5: STORY LINE -->
     <section id="story1">
-        <video class="bg-video" autoplay muted loop playsinline>
+        <video class="bg-video" muted loop playsinline webkit-playsinline preload="auto">
             <source src="5.mp4" type="video/mp4">
         </video>
     </section>
@@ -456,14 +456,14 @@
 
     <!-- SECTION 6: STORY LINE 2 -->
     <section id="story2">
-        <video class="bg-video" autoplay muted loop playsinline>
+        <video class="bg-video" muted loop playsinline webkit-playsinline preload="auto">
             <source src="6.mp4" type="video/mp4">
         </video>
     </section>
 
         <!-- SECTION 7: GIFT / AMPLOP DIGITAL -->
     <section id="gift">
-        <video class="bg-video" autoplay muted loop playsinline>
+        <video class="bg-video" muted loop playsinline webkit-playsinline preload="auto">
             <source src="11.mp4" type="video/mp4">
         </video>
 <!-- Elemen Teks Tersembunyi (Khusus untuk Fungsi Salin) -->
@@ -492,7 +492,7 @@
 
 <!-- SECTION 8: RSVP -->
 <section id="rsvp">
-    <video class="bg-video" autoplay muted loop playsinline>
+    <video class="bg-video" muted loop playsinline webkit-playsinline preload="auto">
         <source src="7.mp4" type="video/mp4">
     </video>
     <div class="overlay" style="background-color: rgba(0, 0, 0, 0.3);"></div>
@@ -542,7 +542,7 @@
 
     <!-- SECTION 9: PENUTUP -->
     <section id="penutup">
-        <video class="bg-video" autoplay muted loop playsinline>
+        <video class="bg-video" muted loop playsinline webkit-playsinline preload="auto">
             <source src="9.mp4" type="video/mp4">
         </video>
     </section>
@@ -593,10 +593,33 @@ function bukaUndangan() {
     
     // Putar musik
     playMusic();
-    document.querySelectorAll('.bg-video').forEach(video => {
-        video.muted = true;
-        video.play().catch(err => console.log("Video play dicegah:", err));
+    const videos = document.querySelectorAll('.bg-video');
+    const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        const video = entry.target;
+        
+        if (entry.isIntersecting) {
+            // Saat section masuk layar: mulai ulang dari awal (detik 0) & putar
+            video.currentTime = 0;
+            video.muted = true; // Wajib muted agar Safari iOS mengizinkan autoplay
+            video.play().catch(err => console.log("Video play dicegah:", err));
+        } else {
+            // Saat section keluar layar: pause & reset ke detik 0
+            video.pause();
+            video.currentTime = 0;
+        }
     });
+}, {
+    threshold: 0.3 // Video baru mulai jika minimal 40% bagian section sudah terlihat di layar
+});
+
+// Daftarkan semua video (kecuali video cover) ke observer
+videos.forEach(video => {
+    if (!video.closest('#cover')) {
+        video.pause(); // Pastikan diam di awal sebelum di-scroll
+        videoObserver.observe(video);
+    }
+});
 }
 
 function playMusic() {
