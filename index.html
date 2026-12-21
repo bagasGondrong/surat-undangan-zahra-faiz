@@ -20,6 +20,7 @@
             scroll-behavior: smooth;
             font-family: system-ui, -apple-system, sans-serif;
             font-size: 16px;
+            background-color: #111111;
         }
 
         body {
@@ -30,6 +31,11 @@
             color: #222222;
             line-height: 1.6;
             overflow-x: hidden;
+
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
         }
 
         input, select, textarea, button {
@@ -39,12 +45,14 @@
         /* 2. STRUKTUR SECTION PER HALAMAN */
         section {
             position: relative;
-            min-height: 100vh;
+            width: 100%;
+            height: 100vh;
+            heigh: 100dvh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 40px 20px 80px 20px;
+            padding: 20px;
             text-align: center;
             overflow: hidden;
         }
@@ -54,10 +62,8 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            min-width: 100%;
-            min-height: 100%;
-            width: auto;
-            height: auto;
+            width: 100%;
+            height: 100%;
             transform: translate(-50%, -50%);
             object-fit: cover;
             z-index: -2;
@@ -92,16 +98,19 @@
         #cover {
             position: fixed;
             top: 0;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 100%;
+            max-width: 480px;
             height: 100vh;
+            height: 100dhv;
             z-index: 999;
             background: #ffffff;
             transition: transform 0.8s ease-in-out;
         }
 
         #cover.opened {
-            transform: translateY(-100%);
+            transform: translate(-50%, -100%);
         }
 
         /* Elemen Countdown */
@@ -164,7 +173,7 @@
         .music-btn {
             position: fixed;
             top: 20px;
-            right: 20px;
+            right: max(20px, calc(500%- 220px));
             z-index: 100;
             width: 44px;
             height: 44px;
@@ -180,7 +189,7 @@
 
         .bottom-nav {
             position: fixed;
-            bottom: 20px;
+            bottom: max(20px, env(save-area-insert-bottom));
             left: 50%;
             transform: translateX(-50%);
             z-index: 100;
@@ -615,6 +624,20 @@ function toggleMusic() {
     isPlaying = !isPlaying;
 }
 
+document.addEventListener('visibilitychange', () => {
+    if(document.hidden && !bgMusic.paused){
+        bgMusic.pause();
+        isPlaying = false;
+        document.getElementById('music-toggle').innertext = "🔇";
+    }
+});
+window.addEventListener('pagehide', () => {
+    if (!bgMusic.paused) {
+        bgMusic.pause();
+        isPlaying = false;
+        document.getElementById('music-toggle').innerText = "🔇";
+    }
+});
 
         /* 3. HITUNG MUNDUR / COUNTDOWN ACARA */
         const eventDate = new Date("2027-01-23T08:00:00").getTime();
