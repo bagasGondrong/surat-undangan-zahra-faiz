@@ -256,7 +256,12 @@
 
     /* Pembungkus Nama Tamu tepat di bawah 'Invite you' */
     .guest-container {
-        margin-top: 210px; /* Menyesuaikan posisi tepat di bawah tulisan 'Invite you' */
+        position: absolute;
+        top: 56%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        margin-top: 0; /* Menyesuaikan posisi tepat di bawah tulisan 'Invite you' */
         text-align: center;
     }
 
@@ -276,19 +281,26 @@
 
     /* Tombol Buka Undangan Berbentuk Amplop tepat di bawah 'Wedding' */
     .btn-envelope {
-        margin-top: 130px; /* Menyesuaikan posisi tepat di bawah tulisan 'Wedding' */
+        position: absolute;
+        top:50%;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: 0; /* Menyesuaikan posisi tepat di bawah tulisan 'Wedding' */
+        width: auto;
+        max-width: 180px;
         background-color: #4B5320; /* Hijau Army */
         color: #ffffff;
         border: none;
-        padding: 10px 24px;
+        padding: 8px 16px;
         border-radius: 20px;
-        font-size: 0.95rem;
+        font-size: 0.85rem;
         font-weight: 600;
         cursor: pointer;
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: 8px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        justify-content: center;
+        gap: 6px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
         transition: transform 0.2s, background-color 0.2s;
     }
 
